@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* True Almost-Black Cosmic Palette */
+  --color-cosmic-void: #020207;
+  --color-cosmic-abyss: #04030c;
+  --color-cosmic-surface: #080512;
+  --color-cosmic-purple-dark: #110722;
+  --color-cosmic-violet-deep: #1e0a3c;
+  --color-cosmic-electric: #9333ff;
+  --color-cosmic-neon: #b44aff;
+  --color-cosmic-magenta: #e044ff;
+  --color-cosmic-blue: #4169ff;
+
+  /* Typography Colors */
+  --color-text-primary: #f8f7ff;
+  --color-text-secondary: #a4a0b8;
+  --color-text-muted: #706b86;
+
+  /* Font Families */
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #020207;
+  --bg-secondary: #04030c;
+  --accent-electric: #9333ff;
+  --accent-neon: #b44aff;
+  --accent-magenta: #e044ff;
+  --text-primary: #f8f7ff;
+  --text-secondary: #a4a0b8;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(147, 51, 255, 0.38);
+  color: #f8f7ff;
+}
+
+/* Selective white-to-violet gradient reserved for key focal phrase */
+.text-cosmic-gradient {
+  background-image: linear-gradient(
+    102deg,
+    #f9f5ff 0%,
+    #d8a4ff 32%,
+    #a855f7 68%,
+    #e044ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(180, 74, 255, 0.78);
+  outline-offset: 3px;
+}
+
+/* Orbital rotation keyframes (GPU transform-only, zero React re-renders) */
+@keyframes orbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes coreAuraPulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.core-aura-pulse {
+  animation: coreAuraPulse 9s ease-in-out infinite;
+}
+
+.orbit-cw-inner {
+  animation: orbitCW 82s linear infinite;
+}
+.orbit-ccw-inner {
+  animation: orbitCCW 82s linear infinite;
+}
+
+.orbit-ccw-mid {
+  animation: orbitCCW 116s linear infinite;
+}
+.orbit-cw-mid {
+  animation: orbitCW 116s linear infinite;
+}
+
+.orbit-cw-outer {
+  animation: orbitCW 152s linear infinite;
+}
+.orbit-ccw-outer {
+  animation: orbitCCW 152s linear infinite;
+}
+
+/* Gently pause orbital motion on pointer hover so icons are effortless to inspect */
+.constellation-stage:hover .orbit-cw-inner,
+.constellation-stage:hover .orbit-ccw-inner,
+.constellation-stage:hover .orbit-ccw-mid,
+.constellation-stage:hover .orbit-cw-mid,
+.constellation-stage:hover .orbit-cw-outer,
+.constellation-stage:hover .orbit-ccw-outer {
+  animation-play-state: paused;
+}
+
+/* One-shot diagonal glass-shine sweep for hero CTA buttons */
+@keyframes ctaDiagonalShine {
+  0% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.btn-shine-primary,
+.btn-shine-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine-primary::before,
+.btn-shine-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.btn-shine-primary::before {
+  background: linear-gradient(
+    90deg,
+    rgba(216, 180, 254, 0) 0%,
+    rgba(216, 180, 254, 0.14) 26%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(233, 213, 255, 0.16) 74%,
+    rgba(216, 180, 254, 0) 100%
+  );
+}
+
+.btn-shine-secondary::before {
+  background: linear-gradient(
+    90deg,
+    rgba(196, 181, 253, 0) 0%,
+    rgba(196, 181, 253, 0.06) 28%,
+    rgba(243, 232, 255, 0.18) 50%,
+    rgba(196, 181, 253, 0.07) 72%,
+    rgba(196, 181, 253, 0) 100%
+  );
+}
+
+.btn-shine-primary:hover::before,
+.btn-shine-primary:focus-visible::before,
+.btn-shine-secondary:hover::before,
+.btn-shine-secondary:focus-visible::before {
+  animation: ctaDiagonalShine 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .core-aura-pulse,
+  .orbit-cw-inner,
+  .orbit-ccw-inner,
+  .orbit-ccw-mid,
+  .orbit-cw-mid,
+  .orbit-cw-outer,
+  .orbit-ccw-outer {
+    animation: none;
+  }
+
+  .btn-shine-primary:hover::before,
+  .btn-shine-primary:focus-visible::before,
+  .btn-shine-secondary:hover::before,
+  .btn-shine-secondary:focus-visible::before {
+    animation: none;
+    opacity: 0;
+  }
+}
