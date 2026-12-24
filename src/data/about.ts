@@ -74,7 +74,7 @@ export const aboutData: AboutData = {
   eyebrow: "GET TO KNOW ME",
   headlinePrimary: "Beyond Technology. ",
   headlineHighlight: "Into Possibilities.",
-  lead: "I'm Soham Dutta, a technology professional focused on building practical digital solutions, intelligent applications, and systems that solve real-world problems.",
+  lead: "I'm Soham, focused on building practical digital solutions, intelligent applications, and systems that solve real-world problems.",
   bio: "Rather than limiting my work to a single technical silo, I connect software development, AI integration, structured data management, IT operations, and thoughtful digital presentation to deliver tools that are useful, reliable, and easy to work with.",
 
   highlightsLabel: "Key Focus Areas",

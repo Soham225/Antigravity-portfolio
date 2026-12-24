@@ -182,16 +182,7 @@ export function Projects() {
         className="pointer-events-none absolute top-0 left-1/2 h-px w-[min(92%,1180px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B44AFF]/28 to-transparent"
       />
 
-      {/* Restrained violet ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-40 left-[-10%] h-[460px] w-[460px] rounded-full opacity-50"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(147, 51, 255, 0.14) 0%, rgba(2, 2, 7, 0) 72%)",
-          filter: "blur(72px)",
-        }}
-      />
+      {/* Clean cosmic starfield atmosphere — no large objects behind cards */}
 
       <div className="relative z-10 mx-auto max-w-[1320px]">
         {/* Section Introduction */}

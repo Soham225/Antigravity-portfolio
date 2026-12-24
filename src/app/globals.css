@@ -207,6 +207,34 @@ body {
   animation: ctaDiagonalShine 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Subtle section backdrop motion (non-hero sections only) */
+@keyframes galaxySpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cosmicDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -10px, 0);
+  }
+}
+
+.galaxy-spin-slow {
+  animation: galaxySpinSlow 150s linear infinite;
+}
+
+.cosmic-drift-slow {
+  animation: cosmicDriftSlow 24s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -218,7 +246,9 @@ body {
   .orbit-ccw-mid,
   .orbit-cw-mid,
   .orbit-cw-outer,
-  .orbit-ccw-outer {
+  .orbit-ccw-outer,
+  .galaxy-spin-slow,
+  .cosmic-drift-slow {
     animation: none;
   }
 

@@ -23,8 +23,8 @@ export default function HomePage() {
       {/* Refined dark cosmic navigation bar */}
       <Navbar />
 
-      {/* Primary content landmark */}
-      <main id="main-content" className="relative z-10">
+      {/* Primary content landmark (no z-index isolation so section mix-blend-screen backdrops blend cleanly with CosmicBackground) */}
+      <main id="main-content" className="relative">
         <Hero />
         <About />
         <Skills />

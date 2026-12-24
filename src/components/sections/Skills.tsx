@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { skillsData } from "@/data/skills";
 import { SkillIcon } from "@/components/sections/SkillIcons";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { cn } from "@/lib/utils";
 
 const EASE_COSMIC = [0.22, 1, 0.36, 1] as const;
@@ -36,16 +37,7 @@ export function Skills() {
         className="pointer-events-none absolute top-0 left-1/2 h-px w-[min(92%,1180px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B44AFF]/28 to-transparent"
       />
 
-      {/* Restrained ambient violet glow tucked right edge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-32 right-[-10%] h-[440px] w-[440px] rounded-full opacity-55"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(168, 85, 247, 0.14) 0%, rgba(2, 2, 7, 0) 72%)",
-          filter: "blur(68px)",
-        }}
-      />
+      {/* Clean cosmic starfield atmosphere — no large objects behind cards */}
 
       <div className="relative z-10 mx-auto max-w-[1320px]">
         {/* Section Header */}
@@ -159,8 +151,10 @@ export function Skills() {
                   delay: activeCategoryId === "all" ? catIdx * 0.065 : 0,
                   ease: EASE_COSMIC,
                 }}
-                className="group/panel flex flex-col rounded-2xl border border-white/[0.08] bg-[#080513]/72 p-6 backdrop-blur-md transition-colors duration-300 hover:border-[#B44AFF]/28 sm:p-7"
+                className="h-full"
               >
+                <TiltCard maxTilt={3.2} className="rounded-2xl">
+                  <div className="group/panel flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#080513]/72 p-6 backdrop-blur-md transition-colors duration-300 hover:border-[#B44AFF]/28 sm:p-7">
                 <div className="mb-5 border-b border-white/[0.06] pb-4">
                   <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#F8F7FF]">
                     {category.title}
@@ -193,6 +187,8 @@ export function Skills() {
                     </li>
                   ))}
                 </ul>
+                  </div>
+                </TiltCard>
               </motion.div>
               );
             })}

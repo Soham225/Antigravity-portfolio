@@ -59,16 +59,7 @@ export function Experience() {
         className="pointer-events-none absolute top-0 left-1/2 h-px w-[min(92%,1180px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B44AFF]/28 to-transparent"
       />
 
-      {/* Restrained violet ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-36 right-[-12%] h-[440px] w-[440px] rounded-full opacity-50"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(168, 85, 247, 0.13) 0%, rgba(2, 2, 7, 0) 72%)",
-          filter: "blur(72px)",
-        }}
-      />
+      {/* Clean cosmic starfield atmosphere — no large objects behind cards */}
 
       <div className="relative z-10 mx-auto max-w-[1320px]">
         {/* Section Header */}

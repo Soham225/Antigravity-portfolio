@@ -42,21 +42,22 @@ export interface ProfileData {
     height: number;
   };
   navigation: NavItem[];
+  mobileNavigation: NavItem[];
   hero: HeroContent;
   socials: SocialLink[];
 }
 
 export const profile: ProfileData = {
-  name: "Soham Dutta",
-  role: "Technology Professional",
+  name: "Soham",
+  role: "Technology | AI | Digital Systems",
   shortBio:
-    "Technology professional working across digital systems, AI-powered applications, automation, software, data management, and IT operations.",
+    "Working across technology, AI-powered applications, automation, software, data management, and digital systems.",
   // PLACEHOLDER: Replace with your live deployed domain once configured.
   siteUrl: "https://example.com",
 
   portrait: {
     src: "/images/soham-portrait.webp",
-    alt: "Portrait of Soham Dutta, Technology Professional",
+    alt: "Portrait of Soham",
     width: 828,
     height: 1104,
   },
@@ -69,14 +70,25 @@ export const profile: ProfileData = {
     { label: "Contact", href: "#contact", sectionId: "contact" },
   ],
 
+  mobileNavigation: [
+    { label: "Home", href: "#top", sectionId: "top" },
+    { label: "About", href: "#about", sectionId: "about" },
+    { label: "Skills", href: "#skills", sectionId: "skills" },
+    { label: "Projects", href: "#projects", sectionId: "projects" },
+    { label: "Experience", href: "#experience", sectionId: "experience" },
+    { label: "Education", href: "#education", sectionId: "education" },
+    { label: "Certifications", href: "#certifications", sectionId: "certifications" },
+    { label: "Contact", href: "#contact", sectionId: "contact" },
+  ],
+
   hero: {
-    eyebrowName: "SOHAM DUTTA",
-    eyebrowRole: "TECHNOLOGY PROFESSIONAL",
+    eyebrowName: "SOHAM",
+    eyebrowRole: "TECHNOLOGY | AI | DIGITAL SYSTEMS",
     headlinePrimary: "Building Digital Solutions.",
     headlineSecondaryPrefix: "Creating ",
     headlineHighlight: "Real-World Impact.",
     description:
-      "I'm Soham Dutta, working across technology, digital systems, AI-powered applications, and data-driven solutions. I build, implement, and manage technology that addresses practical challenges.",
+      "I'm Soham, working across technology, digital systems, AI-powered applications, and data-driven solutions. I build, implement, and manage technology that addresses practical challenges.",
     primaryCta: {
       label: "Explore My Work",
       href: "#projects",

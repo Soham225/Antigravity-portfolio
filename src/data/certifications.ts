@@ -36,7 +36,7 @@ export const certifications: CertificationEntry[] = [
     icon: "ai",
     image: "/images/certifications/eduskills-ai-ml.jpg",
     imageAlt:
-      "AICTE EduSkills AI-ML Virtual Internship certificate awarded to Soham Dutta",
+      "AICTE EduSkills AI-ML Virtual Internship certificate awarded to Soham",
   },
   {
     id: "eduskills-data-analytics",
@@ -47,7 +47,7 @@ export const certifications: CertificationEntry[] = [
     icon: "analytics",
     image: "/images/certifications/eduskills-data-analytics.jpg",
     imageAlt:
-      "AICTE EduSkills Data Analytics Process Automation Virtual Internship certificate awarded to Soham Dutta",
+      "AICTE EduSkills Data Analytics Process Automation Virtual Internship certificate awarded to Soham",
   },
   {
     id: "alteryx-ml-fundamentals",
@@ -57,7 +57,7 @@ export const certifications: CertificationEntry[] = [
     icon: "credential",
     image: "/images/certifications/alteryx-ml-fundamentals.jpg",
     imageAlt:
-      "Alteryx Machine Learning Fundamentals Micro-Credential certificate awarded to Soham Dutta",
+      "Alteryx Machine Learning Fundamentals Micro-Credential certificate awarded to Soham",
   },
   {
     id: "postman-api-expert",
@@ -67,6 +67,6 @@ export const certifications: CertificationEntry[] = [
     icon: "api",
     image: "/images/certifications/postman-api-expert.jpg",
     imageAlt:
-      "Postman API Fundamentals Student Expert certificate awarded to Soham Dutta",
+      "Postman API Fundamentals Student Expert certificate awarded to Soham",
   },
 ];

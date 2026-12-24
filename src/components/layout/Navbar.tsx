@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useCallback, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Mail, Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -40,6 +40,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -51,9 +53,17 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Track all section IDs for accurate active highlight across desktop & mobile
   useEffect(() => {
-    const targets = profile.navigation
-      .map((item) => document.getElementById(item.sectionId))
+    const allIds = Array.from(
+      new Set([
+        ...profile.navigation.map((item) => item.sectionId),
+        ...profile.mobileNavigation.map((item) => item.sectionId),
+      ])
+    );
+
+    const targets = allIds
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (targets.length === 0) return;
@@ -69,8 +79,8 @@ export function Navbar() {
         }
       },
       {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.1, 0.35, 0.6],
+        rootMargin: "-22% 0px -55% 0px",
+        threshold: [0.08, 0.25, 0.5],
       }
     );
 
@@ -82,9 +92,12 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen) {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      return;
+    }
 
-    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -103,37 +116,102 @@ export function Navbar() {
     window.addEventListener("resize", onResize);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("resize", onResize);
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-      setActiveSection(sectionId);
-      setMobileMenuOpen(false);
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) {
+        clearTimeout(scrollTimerRef.current);
+      }
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
+  }, []);
 
-      const target = document.getElementById(sectionId);
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollToSection = useCallback(
+    (sectionId: string, delayMs: number) => {
+      if (scrollTimerRef.current !== null) {
+        clearTimeout(scrollTimerRef.current);
+      }
+
+      const performScroll = () => {
+        // Ensure scrolling is always unlocked before computing & executing scroll
+        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
+
+        if (sectionId === "top") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.history.replaceState(null, "", "#top");
+          return;
+        }
+
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+
+        const navEl = headerRef.current?.querySelector("nav");
+        const navOffset = navEl ? navEl.getBoundingClientRect().height : 72;
+        const targetTop = Math.max(
+          0,
+          target.getBoundingClientRect().top + window.scrollY - navOffset
+        );
+
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
         window.history.replaceState(null, "", `#${sectionId}`);
+      };
+
+      if (delayMs > 0) {
+        scrollTimerRef.current = setTimeout(performScroll, delayMs);
+      } else {
+        performScroll();
       }
     },
     []
   );
 
-  const handleBrandClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    setActiveSection("");
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    window.history.replaceState(null, "", "#top");
-  }, []);
+  const handleNavClick = useCallback(
+    (
+      event: MouseEvent<HTMLAnchorElement>,
+      sectionId: string,
+      fromMobile = false
+    ) => {
+      event.preventDefault();
+      setActiveSection(sectionId);
+
+      // Unlock body scroll synchronously so mobile Safari / Chrome do not cancel scrolling
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+
+      if (fromMobile) {
+        setMobileMenuOpen(false);
+        // Brief delay lets the drawer begin collapsing so layout offsets settle cleanly
+        scrollToSection(sectionId, 90);
+      } else {
+        scrollToSection(sectionId, 0);
+      }
+    },
+    [scrollToSection]
+  );
+
+  const handleBrandClick = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
+      setActiveSection("top");
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      setMobileMenuOpen(false);
+      scrollToSection("top", mobileMenuOpen ? 80 : 0);
+    },
+    [mobileMenuOpen, scrollToSection]
+  );
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         "fixed top-0 right-0 left-0 z-50 transition-all duration-300 ease-out",
         scrolled || mobileMenuOpen
@@ -157,7 +235,7 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Center — Subtle, Refined Navigation Links */}
+        {/* Center — Subtle, Refined Desktop Navigation Links */}
         <ul className="hidden items-center gap-1 md:flex lg:gap-3">
           {profile.navigation.map((item) => {
             const isActive = activeSection === item.sectionId;
@@ -166,7 +244,9 @@ export function Navbar() {
               <li key={item.sectionId}>
                 <a
                   href={item.href}
-                  onClick={(event) => handleNavClick(event, item.sectionId)}
+                  onClick={(event) =>
+                    handleNavClick(event, item.sectionId, false)
+                  }
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "group relative inline-flex items-center px-3.5 py-2 text-[14px] font-medium tracking-[0.015em] transition-colors duration-200 lg:px-4 lg:text-[14.5px]",
@@ -179,7 +259,6 @@ export function Navbar() {
                     {item.label}
                   </span>
 
-                  {/* Restrained active / subtle hover hairline */}
                   {isActive ? (
                     <motion.span
                       layoutId="nav-active-indicator"
@@ -198,7 +277,7 @@ export function Navbar() {
           })}
         </ul>
 
-        {/* Right — Clean Frameless Social Links with Subtle Hover */}
+        {/* Right — Clean Frameless Social Links */}
         <div
           className="hidden items-center gap-2 md:flex lg:gap-2.5"
           aria-label="Header social links"
@@ -212,11 +291,6 @@ export function Navbar() {
                 target={isEmail ? undefined : "_blank"}
                 rel={isEmail ? undefined : "noopener noreferrer"}
                 aria-label={social.label}
-                title={
-                  social.isPlaceholder
-                    ? `${social.label} (placeholder link — update in src/data/profile.ts)`
-                    : social.label
-                }
                 className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[#ABA6C0] transition-colors duration-200 hover:text-[#D8B4FE]"
               >
                 <NavSocialIcon id={social.id} />
@@ -244,7 +318,7 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer — All 8 Verified Sections */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -252,12 +326,12 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-b border-white/[0.08] bg-[#04030C]/97 backdrop-blur-xl md:hidden"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="max-h-[calc(100svh-68px)] overflow-y-auto overscroll-contain border-b border-white/[0.08] bg-[#04030C]/98 backdrop-blur-xl md:hidden"
           >
             <div className="px-6 pt-2 pb-6">
               <ul className="flex flex-col">
-                {profile.navigation.map((item, idx) => {
+                {profile.mobileNavigation.map((item, idx) => {
                   const isActive = activeSection === item.sectionId;
 
                   return (
@@ -267,17 +341,19 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{
-                        duration: 0.18,
-                        delay: idx * 0.03,
+                        duration: 0.16,
+                        delay: idx * 0.02,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                     >
                       <a
                         href={item.href}
-                        onClick={(event) => handleNavClick(event, item.sectionId)}
+                        onClick={(event) =>
+                          handleNavClick(event, item.sectionId, true)
+                        }
                         aria-current={isActive ? "location" : undefined}
                         className={cn(
-                          "flex min-h-[48px] items-center justify-between border-b border-white/[0.05] text-[15.5px] font-medium tracking-[0.015em] transition-colors duration-200 last:border-b-0",
+                          "flex min-h-[46px] touch-manipulation items-center justify-between border-b border-white/[0.05] text-[15.5px] font-medium tracking-[0.015em] transition-colors duration-200 last:border-b-0",
                           isActive
                             ? "text-[#FFFFFF]"
                             : "text-[#ABA6C0] hover:text-[#FFFFFF]"
@@ -307,7 +383,7 @@ export function Navbar() {
                       target={isEmail ? undefined : "_blank"}
                       rel={isEmail ? undefined : "noopener noreferrer"}
                       aria-label={social.label}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#ABA6C0] transition-all duration-200 hover:scale-110 hover:text-[#F8F7FF]"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#ABA6C0] transition-colors duration-200 hover:text-[#F8F7FF]"
                     >
                       <NavSocialIcon id={social.id} />
                     </a>

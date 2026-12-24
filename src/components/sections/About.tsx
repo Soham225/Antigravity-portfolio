@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { aboutData, type AboutDimensionIconId } from "@/data/about";
+import { AboutGalaxyBackdrop } from "@/components/background/SectionCosmicBackdrop";
 
 const EASE_COSMIC = [0.22, 1, 0.36, 1] as const;
 
@@ -35,21 +36,13 @@ export function About() {
       aria-labelledby="about-heading"
       className="relative scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
+      {/* Seamless full-section Milky Way spiral galaxy behind both columns */}
+      <AboutGalaxyBackdrop />
+
       {/* Subtle section boundary hairline fading cleanly into cosmic void */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-px w-[min(92%,1180px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B44AFF]/28 to-transparent"
-      />
-
-      {/* Restrained ambient illumination pocket for gentle section depth */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-24 left-[-12%] h-[420px] w-[420px] rounded-full opacity-55"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(147, 51, 255, 0.14) 0%, rgba(2, 2, 7, 0) 72%)",
-          filter: "blur(64px)",
-        }}
+        className="pointer-events-none absolute top-0 left-1/2 z-10 h-px w-[min(92%,1180px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B44AFF]/28 to-transparent"
       />
 
       <div className="relative z-10 mx-auto max-w-[1320px]">

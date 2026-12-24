@@ -16,7 +16,7 @@ export const contactData = {
   titlePrimary: "Let's ",
   titleHighlight: "Connect.",
   description:
-    "Have an opportunity, an interesting idea, or a project in mind? I'd be happy to connect and explore how we can make it happen.",
+    "Feel free to connect with me. I'm always happy to have a conversation and exchange ideas.",
   primaryCtaLabel: "Get In Touch",
   email: "sohamdutta225@gmail.com",
   phone: "+91 9609646695",
@@ -54,13 +54,11 @@ export const contactData = {
       external: true,
     },
   ] satisfies ContactMethod[],
-  formNote:
-    "Submitting opens your default email app with your message pre-filled — no backend server is currently connected.",
 };
 
 export const footerData = {
-  name: "Soham Dutta",
-  role: "Technology Professional",
+  name: "Soham",
+  role: "Technology | AI | Digital Systems",
   navigation: [
     { label: "Home", href: "#top" },
     { label: "About", href: "#about" },

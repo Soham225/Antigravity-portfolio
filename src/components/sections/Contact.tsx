@@ -13,6 +13,7 @@ import {
   Send,
 } from "lucide-react";
 import { contactData, type ContactMethod } from "@/data/contact";
+import { ContactBlackHoleBackdrop } from "@/components/background/SectionCosmicBackdrop";
 import { cn } from "@/lib/utils";
 
 const EASE_COSMIC = [0.22, 1, 0.36, 1] as const;
@@ -144,29 +145,13 @@ export function Contact() {
       aria-labelledby="contact-heading"
       className="relative scroll-mt-20 px-6 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32"
     >
+      {/* Seamless full-section Gargantua black hole centered behind Contact */}
+      <ContactBlackHoleBackdrop />
+
       {/* Subtle section boundary hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-px w-[min(92%,1180px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B44AFF]/28 to-transparent"
-      />
-
-      {/* Whisper-soft closing cosmic horizon glow (no distracting planet shape) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-10%] bottom-10 h-[440px] w-[440px] rounded-full opacity-45"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(147, 51, 255, 0.14) 0%, rgba(2, 2, 7, 0) 72%)",
-          filter: "blur(72px)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 left-0 h-56 opacity-60"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 90% at 50% 100%, rgba(88, 28, 135, 0.22) 0%, rgba(30, 58, 138, 0.09) 42%, rgba(2, 2, 7, 0) 78%)",
-        }}
+        className="pointer-events-none absolute top-0 left-1/2 z-10 h-px w-[min(92%,1180px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#B44AFF]/28 to-transparent"
       />
 
       <div className="relative z-10 mx-auto max-w-[1320px]">
@@ -434,7 +419,7 @@ export function Contact() {
                 />
               </button>
 
-              {mailtoLaunched ? (
+              {mailtoLaunched && (
                 <div
                   role="status"
                   className="flex items-start gap-2.5 rounded-xl border border-[#B44AFF]/28 bg-[#9333FF]/[0.1] px-4 py-3 text-[12.5px] leading-[1.55] text-[#E6DCF9]"
@@ -446,10 +431,6 @@ export function Contact() {
                     Please send it from your email app to complete delivery.
                   </span>
                 </div>
-              ) : (
-                <p className="text-[12px] leading-[1.6] text-[#8E88A8]">
-                  {contactData.formNote}
-                </p>
               )}
             </form>
           </motion.div>
